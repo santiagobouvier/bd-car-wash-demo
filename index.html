@@ -193,13 +193,64 @@ footer .demo-note{font-size:13px;max-width:44ch;color:rgba(169,177,195,.75)}
 
 /* Barra móvil */
 .mbar{display:none}
+
+/* Menú móvil (no existe en escritorio) */
+.menu-btn,.mnav{display:none}
 .toast{position:fixed;left:50%;bottom:24px;z-index:80;transform:translate(-50%,calc(100% + 48px));visibility:hidden;max-width:min(92vw,420px);
   background:var(--foam);color:var(--navy-deep);padding:14px 18px;border-radius:14px;font-weight:600;font-size:15px;
   box-shadow:0 20px 50px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 
 @media (max-width:900px){
-  .nav ul li:not(:last-child){display:none}
+  .nav ul{display:none}
+  section{scroll-margin-top:76px}
+  .menu-btn{display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 18px 0 16px;border-radius:999px;
+    border:2px solid rgba(238,241,245,.4);background:transparent;color:var(--foam);font:700 16px/1 var(--body);cursor:pointer;
+    transition:background .3s,border-color .3s,color .3s}
+  .menu-btn:hover{border-color:var(--foam)}
+  .burger{position:relative;width:22px;height:14px}
+  .burger i{position:absolute;left:0;width:100%;height:2.5px;border-radius:2px;background:currentColor;
+    transition:transform .45s cubic-bezier(.77,0,.18,1),top .45s cubic-bezier(.77,0,.18,1),width .3s}
+  .burger i:first-child{top:0}
+  .burger i:last-child{top:11.5px;width:70%}
+  .menu-open .menu-btn{background:var(--orange);border-color:var(--orange)}
+  .menu-open .burger i{top:5.75px;width:100%}
+  .menu-open .burger i:first-child{transform:rotate(45deg)}
+  .menu-open .burger i:last-child{transform:rotate(-45deg)}
+  header{z-index:70}
+  .menu-open header{background:transparent;box-shadow:none;backdrop-filter:none}
+  .menu-open,.menu-open body{overflow:hidden}
+
+  .mnav{display:block;position:fixed;inset:0;z-index:65;pointer-events:none}
+  .mnav.open{pointer-events:auto}
+  .mnav-wipe,.mnav-panel{position:absolute;inset:0;
+    clip-path:polygon(115% 0,130% 0,130% 100%,100% 100%);
+    transition:clip-path .62s cubic-bezier(.77,0,.18,1)}
+  .mnav-wipe{background:var(--orange);transition-delay:.14s}
+  .mnav-panel{background:var(--navy-deep);transition-delay:0s;overflow-y:auto;overscroll-behavior:contain;
+    display:flex;flex-direction:column;justify-content:space-between;gap:40px;
+    padding:112px var(--pad) calc(36px + env(safe-area-inset-bottom));isolation:isolate}
+  .mnav-panel::before{content:"";position:absolute;z-index:-1;left:-20%;right:-20%;top:62%;height:60%;
+    background:var(--navy);transform:skewY(-7deg);transform-origin:left}
+  .mnav.open .mnav-wipe{clip-path:polygon(0 0,130% 0,130% 100%,-15% 100%);transition-delay:0s}
+  .mnav.open .mnav-panel{clip-path:polygon(0 0,130% 0,130% 100%,-15% 100%);transition-delay:.14s}
+  .mnav ul{list-style:none}
+  .mnav li{opacity:0;transform:translateX(70px) skewX(-10deg);
+    transition:opacity .2s,transform .35s cubic-bezier(.77,0,.18,1)}
+  .mnav.open li{opacity:1;transform:none;transition:opacity .4s,transform .6s cubic-bezier(.2,.7,.2,1);
+    transition-delay:calc(.38s + var(--i) * .07s)}
+  .mnav li a{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:2px solid rgba(238,241,245,.12);
+    font:900 clamp(38px,10.5vw,56px)/.95 var(--display);text-transform:uppercase;text-decoration:none;color:var(--foam);
+    transition:color .2s}
+  .mnav li a:hover,.mnav li a:focus-visible{color:var(--orange)}
+  .mi{flex:none;width:52px;height:52px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:#fff}
+  .mi svg{width:26px;height:26px}
+  .mnav-foot{opacity:0;transform:translateY(16px);transition:opacity .2s,transform .3s;color:#C9CFDB;font-size:16px;line-height:1.5}
+  .mnav.open .mnav-foot{opacity:1;transform:none;transition:opacity .4s .62s,transform .5s .62s cubic-bezier(.2,.7,.2,1)}
+  .mnav-foot strong{display:block;color:var(--foam);font:800 24px/1.1 var(--display);text-transform:uppercase;margin-bottom:6px}
+  .mnav-foot a{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;color:var(--foam);text-decoration:none;
+    border-bottom:2px solid var(--orange);padding-bottom:2px}
+  .mnav-foot a svg{width:18px;height:18px}
   .hero{padding:104px 0 40px;min-height:auto}
   .hero-grid{grid-template-columns:1fr}
   .car-stage{order:-1;aspect-ratio:1.9/1;margin:0 -8% -6px}
@@ -243,6 +294,7 @@ footer .demo-note{font-size:13px;max-width:44ch;color:rgba(169,177,195,.75)}
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8Z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 15.5c0-1.6.9-2.6 2.4-2.9l1.6-.3 2.2-3.3h5.6l2.2 3.3 1.4.3c1.5.3 2.6 1.4 2.6 2.9V18H3Z"/><circle cx="7.5" cy="18" r="1.9" fill="currentColor"/><circle cx="16.5" cy="18" r="1.9" fill="currentColor"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path fill="currentColor" d="M3 4h7l9 8-9 8H3l9-8Z"/></symbol>
 </svg>
 
@@ -255,8 +307,29 @@ footer .demo-note{font-size:13px;max-width:44ch;color:rgba(169,177,195,.75)}
       <li><a href="#ubicacion">Ubicación y horarios</a></li>
       <li><a class="btn btn-wa js-wa" href="#consultar"><svg><use href="#i-wa"/></svg><span>Consultar</span></a></li>
     </ul>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav">
+      <span class="burger" aria-hidden="true"><i></i><i></i></span><span class="menu-label">Menú</span>
+    </button>
   </nav>
 </header>
+
+<div class="mnav" id="mnav" aria-hidden="true" inert>
+  <div class="mnav-wipe"></div>
+  <div class="mnav-panel">
+    <nav aria-label="Menú del sitio">
+      <ul>
+        <li style="--i:0"><a href="#servicios"><span class="mi"><svg aria-hidden="true"><use href="#i-car"/></svg></span><span>Servicios</span></a></li>
+        <li style="--i:1"><a href="#resenas"><span class="mi"><svg aria-hidden="true"><use href="#i-star"/></svg></span><span>Reseñas</span></a></li>
+        <li style="--i:2"><a href="#ubicacion"><span class="mi"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span>Ubicación y horarios</span></a></li>
+      </ul>
+    </nav>
+    <div class="mnav-foot">
+      <strong>Mac Eachen 1665</strong>
+      Lunes a viernes de 8:00 a 18:00<br>Sábados de 8:00 a 16:00
+      <br><a href="tel:+59892396728"><svg aria-hidden="true"><use href="#i-phone"/></svg>092 396 728</a>
+    </div>
+  </div>
+</div>
 
 <main>
   <section class="hero" aria-labelledby="h1">
@@ -445,6 +518,39 @@ footer .demo-note{font-size:13px;max-width:44ch;color:rgba(169,177,195,.75)}
   }
 
   requestAnimationFrame(() => document.documentElement.classList.add('loaded'));
+
+  /* Menú móvil */
+  const root = document.documentElement, btn = document.getElementById('menu-btn'), mnav = document.getElementById('mnav');
+  const label = btn.querySelector('.menu-label'), links = [...mnav.querySelectorAll('a')];
+  const setMenu = open => {
+    root.classList.toggle('menu-open', open);
+    mnav.classList.toggle('open', open);
+    mnav.inert = !open; mnav.setAttribute('aria-hidden', String(!open));
+    btn.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Cerrar' : 'Menú';
+    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  };
+  btn.addEventListener('click', () => {
+    const open = !mnav.classList.contains('open'); setMenu(open);
+    if (open) setTimeout(() => links[0].focus({ preventScroll: true }), 450);
+  });
+  mnav.querySelectorAll('li a').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    setMenu(false);
+    history.replaceState(null, '', a.getAttribute('href'));
+    requestAnimationFrame(() => target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }));
+  }));
+  document.addEventListener('keydown', e => {
+    if (!mnav.classList.contains('open')) return;
+    if (e.key === 'Escape') { setMenu(false); btn.focus(); }
+    if (e.key === 'Tab') {
+      const f = [btn, ...links], i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  matchMedia('(min-width: 901px)').addEventListener('change', m => { if (m.matches) setMenu(false); });
 
   /* Movimiento ligado al scroll */
   const header = document.querySelector('header'), mbar = document.getElementById('mbar');
